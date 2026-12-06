@@ -5,13 +5,14 @@ public class Vehicle {
     private String currentLocation;
     private boolean canHandleRoutine;
     private boolean canHandleEmergency;
-    private String status;
+    private boolean available;
 
-    public Vehicle(int id, String currentLocation, boolean canHandleRoutine, boolean canHandleEmergency, String status) {
+    public Vehicle(int id, String currentLocation, boolean canHandleRoutine, boolean canHandleEmergency, boolean available) {
         this.vehicleId = id;
         this.currentLocation = currentLocation;
         this.canHandleRoutine = canHandleRoutine;
         this.canHandleEmergency = canHandleEmergency;
+        this.available = available;
     }
 
     public int getVehicleId() {
@@ -30,8 +31,8 @@ public class Vehicle {
         return this.canHandleEmergency;
     }
 
-    public String getStatus() {
-        return this.status;
+    public boolean isAvailable() {
+        return this.available;
     }
 
     public void setVehicleId(int id) {
@@ -50,7 +51,7 @@ public class Vehicle {
         this.canHandleEmergency = canHandleEmergency;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public void setStatus(boolean available) {
+        this.available = available;
     }
 }
