@@ -1,0 +1,22 @@
+package graph;
+
+public class Edge {
+    private final String destination;
+    private final int weight;
+
+    public Edge(String destination, int weight) {
+        if (destination == null || destination.isBlank() || weight < 0 ) {
+            throw new IllegalArgumentException("Invalid edge parameters");
+        }
+        this.destination = destination;
+        this.weight = weight;
+    }
+
+    public String getDestination() {
+        return destination;
+    }
+
+    public int getWeight() {
+        return weight;
+    }
+}

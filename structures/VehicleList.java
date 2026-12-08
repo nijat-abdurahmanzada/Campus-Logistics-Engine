@@ -1,27 +1,78 @@
 package structures;
 
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 import models.Vehicle;
 
 public class VehicleList {
+    private List<Vehicle> vehicles = new ArrayList<>();
 
-    public VehicleList() {
+    public boolean add(Vehicle vehicle) {
+        if (vehicle == null) {
+            return false;
+        }
+
+        if (findById(vehicle.getVehicleId()) != null) {
+            return false;
+        }
+
+        vehicles.add(vehicle);
+        return true;
     }
 
-    public void add(Vehicle vehicle) {
-    }
+    public Vehicle findById(int id) {
+        Iterator<Vehicle> it = vehicles.iterator();
+        Vehicle vehicle;
 
-    public Vehicle findById(String id) {
+        while (it.hasNext()) {
+            vehicle = it.next();
+            if (vehicle.getVehicleId() == id) {
+                return vehicle;
+            }
+        }
         return null;
     }
 
-    public boolean remove(String id) {
+    public boolean remove(int id) {
+        Iterator<Vehicle> it = vehicles.iterator();
+        Vehicle vehicle;
+
+        while (it.hasNext()) {
+            vehicle = it.next();
+            if (vehicle.getVehicleId() == id) {
+                it.remove();
+                return true;
+            }
+        }
         return false;
     }
 
     public boolean isEmpty() {
-        return false;
+        return vehicles.isEmpty();
     }
 
     public void displayAll() {
+        Iterator<Vehicle> it = vehicles.iterator();
+        Vehicle vehicle;
+
+        while (it.hasNext()) {
+            vehicle = it.next();
+
+            System.out.println(vehicle.toString());
+        }
+    }
+
+    public List<Vehicle> getAllVehicles() {
+        return new ArrayList<>(vehicles);
+    }
+
+    public boolean contains(int id) {
+        for (Vehicle vehicle : vehicles) {
+            if (vehicle.getVehicleId() == id) {
+                return true;
+            }
+        }
+        return false;
     }
 }
