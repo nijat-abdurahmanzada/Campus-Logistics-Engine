@@ -1,6 +1,7 @@
 
 package structures;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import models.Vehicle;
@@ -128,7 +129,7 @@ public class VehicleList {
             current = current.next;
         }
 
-        return Arrays.asList(vehicles);
+        return new ArrayList<>(Arrays.asList(vehicles));
     }
 
     public boolean contains(int id) {

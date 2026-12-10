@@ -1,11 +1,15 @@
-import models.CampusPackage;
+package structures;
+
+import models.RoutineRequest;
+import java.util.List;
+import java.util.ArrayList;
 
 public class RoutineQueue {
     private class Node {
-        CampusPackage data;
+        RoutineRequest data;
         Node next;
 
-        Node(CampusPackage data) {
+        Node(RoutineRequest data) {
             this.data = data;
             this.next = null;
         }
@@ -21,15 +25,18 @@ public class RoutineQueue {
         size = 0;
     }
 
-    public CampusPackage peek() {
+    public RoutineRequest peek() {
         if (isEmpty()) {
             return null;
         }
         return front.data;
     }
 
-    public void enqueue(CampusPackage campusPackage) {
-        Node newNode = new Node(campusPackage);
+    public void enqueue(RoutineRequest request) {
+        if(request == null){
+            throw new IllegalArgumentException("Routine request cannot be null.");
+        }
+        Node newNode = new Node(request);
         
         if (isEmpty()) {
             front = newNode;
@@ -41,12 +48,12 @@ public class RoutineQueue {
         size++;
     }
 
-    public CampusPackage dequeue() {
+    public RoutineRequest dequeue() {
         if (isEmpty()) {
             return null;
         }
 
-        CampusPackage removedPackage = front.data;
+        RoutineRequest removedRequest = front.data;
         front = front.next;
 
         if (front == null) {
@@ -54,9 +61,31 @@ public class RoutineQueue {
         }
 
         size--;
-        return removedPackage;
+        return removedRequest;
     }
     
+    public RoutineRequest cancel(int requestID){
+        Node curr=front;
+        Node prev=null;
+        while(curr!=null && curr.data.getRequestId()!=requestID){
+            prev=curr;
+            curr=curr.next;
+        }
+        if(curr==null){
+            return null;
+        }
+        size--;
+        if(curr==rear){
+            rear=prev;
+        }
+        if(curr==front){
+            front=curr.next;
+        } else{
+            prev.next=curr.next;
+        }
+        return curr.data;
+    }
+
     public int size() {
         return size;
     }
@@ -77,5 +106,16 @@ public class RoutineQueue {
             System.out.println(current.data);
             current = current.next;
         }
+    }
+
+    public List<RoutineRequest> getAllInOrder(){
+        List<RoutineRequest> lst=new ArrayList<>();
+        Node current = front;
+
+        while (current != null) {
+            lst.add(current.data);
+            current = current.next;
+        }
+        return lst;
     }
 }

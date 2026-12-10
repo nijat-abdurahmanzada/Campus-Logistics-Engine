@@ -1,6 +1,7 @@
 
 package structures;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import models.Vehicle;
@@ -137,6 +138,6 @@ public class DoublyLinkedList {
             current = current.next;
         }
 
-        return Arrays.asList(vehicles);
+        return new ArrayList<>(Arrays.asList(vehicles));
     }
 }
