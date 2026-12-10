@@ -3,8 +3,8 @@ package models;
 public class EmergencyRequest extends Request {
     private int urgency;
 
-    public EmergencyRequest(int requestId, CampusPackage campusPackage, long arrivalOrder, int urgency) {
-        super(requestId, campusPackage, arrivalOrder);
+    public EmergencyRequest(int requestId, String destination, long arrivalOrder, int urgency) {
+        super(requestId, destination, arrivalOrder);
 
         if (urgency < 1 || urgency > 5) {
             throw new IllegalArgumentException("Urgency must be between 1-5.");

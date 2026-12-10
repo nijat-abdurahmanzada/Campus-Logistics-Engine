@@ -1,21 +1,30 @@
 package graph;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class PathResult {
+    private final List<String> path;
+    private final int totalCost;
 
     public PathResult(List<String> path, int totalCost) {
+        if (path == null)
+            throw new NullPointerException();
+        this.path = new ArrayList<>(path);
+        this.totalCost = totalCost;
     }
 
     public List<String> getPath() {
-        return null;
+        return new ArrayList<>(path);
     }
 
     public int getTotalCost() {
-        return 0;
+        if (totalCost < 0)
+            throw new IllegalArgumentException();
+        return totalCost;
     }
 
     public boolean isReachable() {
-        return false;
+        return !path.isEmpty();
     }
 }

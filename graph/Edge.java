@@ -2,10 +2,10 @@ package graph;
 
 public class Edge {
     private final String destination;
-    private final int weight;
+    private int weight;
 
     public Edge(String destination, int weight) {
-        if (destination == null || destination.isBlank() || weight < 0 ) {
+        if (destination == null || destination.isBlank() || weight < 0) {
             throw new IllegalArgumentException("Invalid edge parameters");
         }
         this.destination = destination;
@@ -18,5 +18,13 @@ public class Edge {
 
     public int getWeight() {
         return weight;
+    }
+
+    public void setWeight(int weight) {
+        if (weight < 0) {
+            throw new IllegalArgumentException("Weight cannot be negative.");
+        }
+
+        this.weight = weight;
     }
 }

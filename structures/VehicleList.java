@@ -6,7 +6,7 @@ import java.util.List;
 import models.Vehicle;
 
 public class VehicleList {
-    private List<Vehicle> vehicles = new ArrayList<>();
+    private final List<Vehicle> vehicles = new ArrayList<>();
 
     public boolean add(Vehicle vehicle) {
         if (vehicle == null) {
@@ -74,5 +74,16 @@ public class VehicleList {
             }
         }
         return false;
+    }
+
+    public boolean updateStatus(int id, boolean available) {
+        Vehicle vehicle = findById(id);
+
+        if (vehicle == null) {
+            return false;
+        }
+
+        vehicle.setAvailable(available);
+        return true;
     }
 }

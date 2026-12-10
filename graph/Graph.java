@@ -20,25 +20,51 @@ public class Graph {
     }
 
     public void addEdge(String from, String to, int weight) {
-        if (from == null || to == null || weight < 0)
-            return;
+        if (from == null || from.isBlank() || to == null || to.isBlank())
+            throw new IllegalArgumentException("Invalid vertex name.");
+
+        if (weight < 0)
+            throw new IllegalArgumentException("Weight cannot be negative.");
 
         if (from.equals(to))
-            return;
+            throw new IllegalArgumentException("Self-loops are not allowed.");
 
         if (!containsVertex(from) || !containsVertex(to))
-            return;
+            throw new IllegalArgumentException("Vertex does not exist.");
 
-        List<Edge> f = adjacencyList.get(from);
-        List<Edge> t = adjacencyList.get(to);
+        List<Edge> fromNeighbors = adjacencyList.get(from);
+        List<Edge> toNeighbors = adjacencyList.get(to);
 
-        for (Edge edge : f) {
-            if (edge.getDestination().equals(to))
-                return;
+        Edge forward = null;
+        Edge backward = null;
+
+        for (Edge edge : fromNeighbors) {
+            if (edge.getDestination().equals(to)) {
+                forward = edge;
+                break;
+            }
         }
 
-        f.add(new Edge(to, weight));
-        t.add(new Edge(from, weight));
+        for (Edge edge : toNeighbors) {
+            if (edge.getDestination().equals(from)) {
+                backward = edge;
+                break;
+            }
+        }
+
+        if (forward != null && backward != null) {
+            forward.setWeight(weight);
+            backward.setWeight(weight);
+        } else if (forward != null) {
+            forward.setWeight(weight);
+            toNeighbors.add(new Edge(from, weight));
+        } else if (backward != null) {
+            backward.setWeight(weight);
+            fromNeighbors.add(new Edge(to, weight));
+        } else {
+            fromNeighbors.add(new Edge(to, weight));
+            toNeighbors.add(new Edge(from, weight));
+        }
     }
 
     public boolean containsVertex(String vertex) {

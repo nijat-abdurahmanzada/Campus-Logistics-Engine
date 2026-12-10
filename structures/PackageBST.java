@@ -18,14 +18,14 @@ public class PackageBST {
     private Node root = null;
 
     public boolean isEmpty() {
-        if (root == null) {
-            return true;
-        }
-
-        return false;
+        return root == null;
     }
 
     public boolean insert(CampusPackage newPackage) {
+        if (newPackage == null) {
+            throw new IllegalArgumentException("Package cannot be null.");
+        }
+
         Node newNode = new Node(newPackage);
 
         if (isEmpty()) {
@@ -147,8 +147,7 @@ public class PackageBST {
 
             current.data = successor.data;
 
-            current.right = deleteRecursion(current.right, successor.data.getPackageId()
-            );
+            current.right = deleteRecursion(current.right, successor.data.getPackageId());
         }
 
         return current;
