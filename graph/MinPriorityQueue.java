@@ -3,25 +3,9 @@ package graph;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
+import models.Node;
 
 public class MinPriorityQueue {
-    public static class Node {
-        private final String vertex;
-        private final int distance;
-
-        public Node(String vertex, int distance) {
-            this.vertex = vertex;
-            this.distance = distance;
-        }
-
-        public String getVertex() {
-            return vertex;
-        }
-
-        public int getDistance() {
-            return distance;
-        }
-    }
 
     private final List<Node> heap = new ArrayList<>();
 

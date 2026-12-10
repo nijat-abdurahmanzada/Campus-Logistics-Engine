@@ -1,10 +1,12 @@
 package graph;
 
-import graph.MinPriorityQueue.Node;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import models.Edge;
+import models.Node;
 
 public class Dijkstra {
     public static PathResult findShortestPath(Graph graph, String start, String destination) {

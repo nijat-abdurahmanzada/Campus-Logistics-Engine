@@ -1,12 +1,33 @@
+
 package structures;
 
-import java.util.ArrayList;
-import java.util.Iterator;
+import java.util.Arrays;
 import java.util.List;
 import models.Vehicle;
 
 public class VehicleList {
-    private final List<Vehicle> vehicles = new ArrayList<>();
+
+    private static class Node {
+        private Vehicle vehicle;
+        private Node next;
+        private Node previous;
+
+        public Node(Vehicle vehicle) {
+            this.vehicle = vehicle;
+            this.next = null;
+            this.previous = null;
+        }
+    }
+
+    private Node head;
+    private Node tail;
+    private int size;
+
+    public VehicleList() {
+        head = null;
+        tail = null;
+        size = 0;
+    }
 
     public boolean add(Vehicle vehicle) {
         if (vehicle == null) {
@@ -17,63 +38,101 @@ public class VehicleList {
             return false;
         }
 
-        vehicles.add(vehicle);
+        Node newNode = new Node(vehicle);
+
+        if (head == null) {
+            head = newNode;
+            tail = newNode;
+        } else {
+            tail.next = newNode;
+            newNode.previous = tail;
+            tail = newNode;
+        }
+
+        size++;
         return true;
     }
 
     public Vehicle findById(int id) {
-        Iterator<Vehicle> it = vehicles.iterator();
-        Vehicle vehicle;
+        Node current = head;
 
-        while (it.hasNext()) {
-            vehicle = it.next();
-            if (vehicle.getVehicleId() == id) {
-                return vehicle;
+        while (current != null) {
+            if (current.vehicle.getVehicleId() == id) {
+                return current.vehicle;
             }
+
+            current = current.next;
         }
+
         return null;
     }
 
     public boolean remove(int id) {
-        Iterator<Vehicle> it = vehicles.iterator();
-        Vehicle vehicle;
+        Node current = head;
 
-        while (it.hasNext()) {
-            vehicle = it.next();
-            if (vehicle.getVehicleId() == id) {
-                it.remove();
+        while (current != null) {
+            if (current.vehicle.getVehicleId() == id) {
+
+                if (current.previous != null) {
+                    current.previous.next = current.next;
+                } else {
+                    head = current.next;
+                }
+
+                if (current.next != null) {
+                    current.next.previous = current.previous;
+                } else {
+                    tail = current.previous;
+                }
+
+                size--;
                 return true;
             }
+
+            current = current.next;
         }
+
         return false;
     }
 
     public boolean isEmpty() {
-        return vehicles.isEmpty();
+        return size == 0;
+    }
+
+    public int size() {
+        return size;
     }
 
     public void displayAll() {
-        Iterator<Vehicle> it = vehicles.iterator();
-        Vehicle vehicle;
+        if (isEmpty()) {
+            System.out.println("Vehicle list is empty.");
+            return;
+        }
 
-        while (it.hasNext()) {
-            vehicle = it.next();
+        Node current = head;
 
-            System.out.println(vehicle.toString());
+        while (current != null) {
+            System.out.println(current.vehicle);
+            current = current.next;
         }
     }
 
     public List<Vehicle> getAllVehicles() {
-        return new ArrayList<>(vehicles);
+        Vehicle[] vehicles = new Vehicle[size];
+
+        Node current = head;
+        int index = 0;
+
+        while (current != null) {
+            vehicles[index++] = current.vehicle;
+            current = current.next;
+        }
+
+        return Arrays.asList(vehicles);
     }
 
     public boolean contains(int id) {
-        for (Vehicle vehicle : vehicles) {
-            if (vehicle.getVehicleId() == id) {
-                return true;
-            }
-        }
-        return false;
+        return findById(id) != null;
     }
 
     public boolean updateStatus(int id, boolean available) {

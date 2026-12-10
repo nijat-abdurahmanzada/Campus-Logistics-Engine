@@ -1,4 +1,4 @@
-package graph;
+package models;
 
 public class Edge {
     private final String destination;

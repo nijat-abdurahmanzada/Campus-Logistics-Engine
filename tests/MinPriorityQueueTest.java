@@ -3,6 +3,7 @@ package tests;
 
 import graph.MinPriorityQueue;
 import java.util.NoSuchElementException;
+import models.Node;
 
 public class MinPriorityQueueTest {
 
@@ -20,10 +21,10 @@ public class MinPriorityQueueTest {
         assertTrue(queue.isEmpty(), "New queue should be empty");
 
         // Test 2: Insert elements
-        queue.insert(new MinPriorityQueue.Node("A", 8));
-        queue.insert(new MinPriorityQueue.Node("B", 4));
-        queue.insert(new MinPriorityQueue.Node("C", 10));
-        queue.insert(new MinPriorityQueue.Node("D", 2));
+        queue.insert(new Node("A", 8));
+        queue.insert(new Node("B", 4));
+        queue.insert(new Node("C", 10));
+        queue.insert(new Node("D", 2));
 
         assertEquals(4, queue.size(), "Queue size should be 4");
 
