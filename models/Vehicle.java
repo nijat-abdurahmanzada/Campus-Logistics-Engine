@@ -54,4 +54,10 @@ public class Vehicle {
     public void setAvailable(boolean available) {
         this.available = available;
     }
+
+    @Override
+    public String toString() {
+        return "Vehicle{" + "vehicleId=" + vehicleId + ", currentLocation='" + currentLocation + '\'' + ", canHandleRoutine=" + canHandleRoutine + ", canHandleEmergency=" + canHandleEmergency + ", available=" + available + '}';
+        }
+
 }
