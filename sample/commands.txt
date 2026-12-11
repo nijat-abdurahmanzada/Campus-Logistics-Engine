@@ -1,0 +1,125 @@
+# Campus Logistics and Emergency Dispatch Engine - sample input
+# Run from the project root after building:
+#   java -cp out Main < sample/commands.txt
+#
+# Lines starting with # are comments and are ignored.
+# Request numbers are shared by routine (R) and emergency (E) requests,
+# so the specification's E1 is written as E2 here (R1 already uses number 1).
+
+# ---------------------------------------------------------------
+# 1. Campus map (reference map from section 4 of the specification)
+#    A-B 2, B-C 3, A-C 8, C-D 2, B-D 7
+#    E is a building with no roads, so it is unreachable.
+# ---------------------------------------------------------------
+BUILDING A
+BUILDING B
+BUILDING C
+BUILDING D
+BUILDING E
+ROAD A B 2
+ROAD B C 3
+ROAD A C 8
+ROAD C D 2
+ROAD B D 7
+ROUTE A D
+
+# ---------------------------------------------------------------
+# 2. Reference scenario (section 4)
+#    V1 at A; R1 (package to C) arrives first, then emergency E2 to D, urgency 5.
+#    Expected: DISPATCH assigns E2 to V1 via A-B-C-D, cost 7.
+# ---------------------------------------------------------------
+VEHICLE V1 A BOTH
+PACKAGE P1 C Lab books
+ROUTINE R1 P1
+EMERGENCY E2 D 5
+QUEUES
+DISPATCH
+SHOW_REQUEST E2
+COMPLETE E2
+# V1 is now at D, so its next trip starts there.
+DISPATCH
+COMPLETE R1
+DISPATCH
+
+# ---------------------------------------------------------------
+# 3. More dispatch rules
+#    V1 (both types) is now at C. V2 is routine-only, V3 is emergency-only.
+#    E4 goes to E, which no road reaches.
+# ---------------------------------------------------------------
+VEHICLE V2 D ROUTINE
+VEHICLE V3 B EMERGENCY
+PACKAGE P2 B Printer paper
+PACKAGE P3 D
+ROUTINE R3 P2
+EMERGENCY E4 E 5
+EMERGENCY E5 D 3
+EMERGENCY E6 A 3
+VEHICLES
+QUEUES
+# E4 (urgency 5) is unreachable and skipped.
+# E5 and E6 have equal urgency: E5 arrived first, so it goes first,
+# to the closest emergency-capable vehicle (V1 at C, cost 2; V3 at B would cost 5).
+DISPATCH
+# E4 skipped again; V1 is busy, so E6 goes to V3.
+DISPATCH
+# No emergency can be served now, so the routine request R3 goes to
+# routine-only V2 via D-C-B (cost 5), not the direct road D-B (cost 7).
+DISPATCH
+# Every vehicle is busy.
+DISPATCH
+VEHICLES
+
+# ---------------------------------------------------------------
+# 4. Errors: each line is rejected and the program keeps running
+# ---------------------------------------------------------------
+FLY V1 TO D
+ROAD A B
+ROAD A B fast
+ROAD A Z 4
+ROAD A B -1
+VEHICLE V1 A BOTH
+VEHICLE V9 Z BOTH
+VEHICLE V9 A TRUCK
+VEHICLE P9 A BOTH
+PACKAGE P1 C
+ROUTINE R7 P99
+EMERGENCY E1 C 3
+EMERGENCY E8 C 9
+EMERGENCY E8 Z 2
+# E4 is still pending, so it cannot be completed.
+COMPLETE E4
+# E5 is assigned, so it cannot be cancelled.
+CANCEL E5
+# Request 5 is an emergency, not a routine request.
+CANCEL R5
+CANCEL R404
+
+# ---------------------------------------------------------------
+# 5. Cancelling, deleting and removing
+# ---------------------------------------------------------------
+CANCEL E4
+# R3 (assigned) still uses P2, so P2 cannot be deleted yet.
+DELETE_PACKAGE P2
+# V3 is busy with E6, so it cannot be removed yet.
+REMOVE_VEHICLE V3
+COMPLETE E5
+COMPLETE R3
+COMPLETE R3
+# R3 is completed now, so P2 can be deleted. P3 was never used.
+DELETE_PACKAGE P2
+DELETE_PACKAGE P2
+DELETE_PACKAGE P3
+COMPLETE E6
+# V3 is free now, so it can be removed.
+REMOVE_VEHICLE V3
+DISPATCH
+
+# ---------------------------------------------------------------
+# 6. Final state and audit log
+# ---------------------------------------------------------------
+REQUESTS
+QUEUES
+VEHICLES
+PACKAGES
+LOG
+EXIT
