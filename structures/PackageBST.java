@@ -1,5 +1,7 @@
 package structures;
 
+import java.util.ArrayList;
+import java.util.List;
 import models.CampusPackage;
 
 public class PackageBST {
@@ -106,6 +108,22 @@ public class PackageBST {
         inorderRecursion(current.left);
         System.out.println(current.data.getPackageId());
         inorderRecursion(current.right);
+    }
+
+    public List<CampusPackage> getAllInOrder() {
+        List<CampusPackage> result = new ArrayList<>();
+        collectInOrder(root, result);
+        return result;
+    }
+
+    private void collectInOrder(Node current, List<CampusPackage> result) {
+        if (current == null) {
+            return;
+        }
+
+        collectInOrder(current.left, result);
+        result.add(current.data);
+        collectInOrder(current.right, result);
     }
 
     public boolean delete(int packageId) {
