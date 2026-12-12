@@ -35,6 +35,9 @@ public class Dijkstra {
 
             for (Edge neigh : graph.getNeighbors(curr.getVertex())) {
 
+                if (neigh.isClosed())
+                    continue;
+
                 int newDistance = distances.get(curr.getVertex()) + neigh.getWeight();
 
                 if (newDistance < distances.get(neigh.getDestination())) {

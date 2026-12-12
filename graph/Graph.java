@@ -68,6 +68,53 @@ public class Graph {
         }
     }
 
+    public void closeRoad(String a, String b) {
+        requireRoad(a, b);
+
+        if (findEdge(a, b).isClosed())
+            throw new IllegalArgumentException("Road " + a + "-" + b + " is already closed.");
+
+        findEdge(a, b).setClosed(true);
+        findEdge(b, a).setClosed(true);
+    }
+
+    public void reopenRoad(String a, String b) {
+        requireRoad(a, b);
+
+        if (!findEdge(a, b).isClosed())
+            throw new IllegalArgumentException("Road " + a + "-" + b + " is not closed.");
+
+        findEdge(a, b).setClosed(false);
+        findEdge(b, a).setClosed(false);
+    }
+
+    public boolean isRoadClosed(String a, String b) {
+        requireRoad(a, b);
+        return findEdge(a, b).isClosed();
+    }
+
+    private Edge findEdge(String from, String to) {
+        for (Edge edge : adjacencyList.get(from)) {
+            if (edge.getDestination().equals(to))
+                return edge;
+        }
+        return null;
+    }
+
+    private void requireRoad(String a, String b) {
+        if (a == null || a.isBlank() || b == null || b.isBlank())
+            throw new IllegalArgumentException("Invalid vertex name.");
+
+        if (!containsVertex(a))
+            throw new IllegalArgumentException("Unknown building " + a + ".");
+
+        if (!containsVertex(b))
+            throw new IllegalArgumentException("Unknown building " + b + ".");
+
+        if (findEdge(a, b) == null || findEdge(b, a) == null)
+            throw new IllegalArgumentException("No road between " + a + " and " + b + ".");
+    }
+
     public boolean containsVertex(String vertex) {
         return adjacencyList.containsKey(vertex);
     }
