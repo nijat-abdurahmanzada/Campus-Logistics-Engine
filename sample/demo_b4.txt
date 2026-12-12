@@ -1,0 +1,59 @@
+# Bonus B-4 demo: greedy service windows (earliest finish time)
+# Run from the project root after building:
+#   java -cp out Main < sample/demo_b4.txt
+#
+# Rules: a window is [start-end) so [3-5] may follow [1-3] (touching endpoints
+# do not overlap). Windows are processed by end time, then by window ID.
+
+BUILDING A
+VEHICLE V1 A BOTH
+VEHICLE V2 A BOTH
+VEHICLE V3 A BOTH
+VEHICLE V4 A BOTH
+
+# 1. Classic example: 11 windows for V1, the maximum non-overlapping set has 4
+WINDOW V1 W1 1 4
+WINDOW V1 W2 3 5
+WINDOW V1 W3 0 6
+WINDOW V1 W4 5 7
+WINDOW V1 W5 3 9
+WINDOW V1 W6 5 9
+WINDOW V1 W7 6 10
+WINDOW V1 W8 8 11
+WINDOW V1 W9 8 12
+WINDOW V1 W10 2 14
+WINDOW V1 W11 12 16
+WINDOWS V1
+SCHEDULE V1
+
+# 2. Endpoint rule: [1-3] and [3-5] are both selected for V2
+WINDOW V2 W12 1 3
+WINDOW V2 W13 3 5
+SCHEDULE V2
+
+# 3. Tie rule (V3): W15 and W14 both end at 5, the smaller ID (W14) is selected
+WINDOW V3 W15 2 5
+WINDOW V3 W14 1 5
+WINDOW V3 W16 5 8
+SCHEDULE V3
+
+# 4. Removing a window changes the schedule
+REMOVE_WINDOW W12
+SCHEDULE V2
+
+# 5. Errors
+WINDOW V1 W1 1 4
+WINDOW V1 W20 5 5
+WINDOW V1 W21 7 3
+WINDOW V1 W22 -1 3
+WINDOW V9 W23 1 2
+WINDOW V1 W24 a 3
+SCHEDULE V9
+REMOVE_WINDOW W99
+
+# 6. A vehicle with no windows
+SCHEDULE V4
+
+# 7. Removing a vehicle also removes its windows
+REMOVE_VEHICLE V3
+WINDOW V3 W30 1 2

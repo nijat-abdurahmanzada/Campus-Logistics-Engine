@@ -25,42 +25,53 @@ Group: `Group 9`
 | Faiq Tayibov | Emergency queue, dispatcher and integration (core logic) | `structures/`: `EmergencyHeap`<br>`dispatcher/`: `Dispatcher`, `Assignment`<br>`cli/`: `CommandHandler` (all commands, including the bonus commands `CLOSE`, `REOPEN`, `WINDOW`, `REMOVE_WINDOW`, `WINDOWS`, `SCHEDULE`)<br>`utils/`: `IdValidator`<br>`tests/`: `EmergencyHeapTest`, `DispatcherTest`, `IntegrationTest`<br>`Main.java`, `README.md` |
 
 ## 2. Language and version
-
+ 
 Java, **JDK 21** (the code uses `List.reversed()`, which needs Java 21 or newer).
 Only the standard library is used for strings, I/O and testing.
-
+ 
 ## 3. Build and run
-
+ 
 Run all commands from the project root (the folder that contains `Main.java`).
-
+ 
 **Build (Windows, Linux and macOS):**
-
+ 
 ```
 javac -d out Main.java cli/*.java dispatcher/*.java graph/*.java models/*.java structures/*.java utils/*.java
 ```
-
+ 
 (On Windows `cmd`/PowerShell use backslashes: `cli\*.java dispatcher\*.java ...`.)
-
+ 
+**Java version check.** The code needs JDK 21 or newer, and `javac` and `java` must come from the same JDK.
+Check with `java -version` and `javac -version`. `run_tests.bat` and `run_tests.sh` look for a suitable JDK by
+themselves (first the `java`/`javac` on `PATH`, then `JAVA_HOME`, then the usual install folders) and use it for the
+whole run.
+If you build by hand and the two versions differ (typical on Windows with an old Java 8 earlier in `PATH`), put the
+JDK 21 `bin` folder at the **front** of `PATH`, for example in PowerShell:
+ 
+```
+$env:Path = "C:\Program Files\Java\jdk-21.0.10\bin;" + $env:Path
+```
+ 
 **Run interactively** (type commands, `EXIT` or end of input quits):
-
+ 
 ```
 java -cp out Main
 ```
-
+ 
 **Run a command file:**
-
-| Shell               | Command                                                |
-| ------------------- | ------------------------------------------------------ |
-| Linux / macOS / cmd | `java -cp out Main < sample/commands.txt`              |
-| PowerShell          | `Get-Content sample\commands.txt \| java -cp out Main` |
-
+ 
+| Shell | Command |
+|-------|---------|
+| Linux / macOS / cmd | `java -cp out Main < sample/commands.txt` |
+| PowerShell | `Get-Content sample\commands.txt \| java -cp out Main` |
+ 
 Sample inputs in `sample/`:
-
-| File           | Content                                                                         |
-| -------------- | ------------------------------------------------------------------------------- |
+ 
+| File | Content |
+|------|---------|
 | `commands.txt` | Reference scenario from section 4 of the specification, errors, larger scenario |
-| `demo_b2.txt`  | Bonus B-2 demonstration (road closures)                                         |
-| `demo_b4.txt`  | Bonus B-4 demonstration (greedy service windows)                                |
+| `demo_b2.txt` | Bonus B-2 demonstration (road closures) |
+| `demo_b4.txt` | Bonus B-4 demonstration (greedy service windows) |
 
 ## 4. Command syntax
 
@@ -206,7 +217,7 @@ One command builds everything and runs every test class:
 
 | Shell                       | Command           |
 | --------------------------- | ----------------- |
-| Linux / macOS               | `sh run_tests.sh` |
+| Linux / macOS               | `bash run_tests.sh` |
 | Windows (cmd or PowerShell) | `run_tests.bat`   |
 
 The script prints each test class and ends with `ALL TESTS PASSED`, or lists the failed classes and exits with a

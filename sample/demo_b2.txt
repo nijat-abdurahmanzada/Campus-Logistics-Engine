@@ -1,0 +1,47 @@
+# Bonus B-2 demo: dynamic road closures
+# Run from the project root after building:
+#   java -cp out Main < sample/demo_b2.txt
+#
+# Reference map: A-B 2, B-C 3, A-C 8, C-D 2, B-D 7. E has no roads.
+
+BUILDING A
+BUILDING B
+BUILDING C
+BUILDING D
+ROAD A B 2
+ROAD B C 3
+ROAD A C 8
+ROAD C D 2
+ROAD B D 7
+
+# 1. Normal route: A-B-C-D, cost 7
+ROUTE A D
+
+# 2. Close B-C: route is recomputed on demand -> A-B-D, cost 9
+CLOSE B C
+ROUTE A D
+
+# 3. Close B-D and C-D as well: D is cut off -> no route
+CLOSE B D
+CLOSE C D
+ROUTE A D
+
+# 4. Reopen C-D and B-C: shortest route is back to A-B-C-D, cost 7
+REOPEN C D
+REOPEN B C
+ROUTE A D
+
+# 5. Errors (state now: only B-D is closed)
+CLOSE B D
+REOPEN A B
+CLOSE A D
+CLOSE A Z
+
+# 6. A pending request becomes unreachable, then serviceable again
+CLOSE C D
+VEHICLE V1 A BOTH
+EMERGENCY E1 D 5
+DISPATCH
+REOPEN C D
+DISPATCH
+LOG
